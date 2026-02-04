@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Valentine 💖</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+<style>
+#noBtn {
+  position: absolute;
+}
+</style>
+</head>
+
+<body class="bg-pink-100 h-screen flex items-center justify-center">
+
+<div class="text-center relative w-full h-full flex flex-col items-center justify-center">
+
+<img id="gif" src="photo.jpg" class="w-[500px] mb-6 rounded-xl shadow-lg">
+
+<h1 class="text-3xl font-bold mb-4">
+Veux-tu être la valentine de Valentin ? 💖
+</h1>
+
+<button onclick="yes()" class="bg-green-500 text-white px-6 py-2 rounded text-xl">
+Ouiiiiiiiiiii ! 😍
+</button>
+
+<button id="noBtn" class="bg-red-500 text-white px-6 py-2 rounded text-xl mt-4">
+Non. 😢
+</button>
+
+</div>
+
+<script>
+const noBtn = document.getElementById("noBtn");
+
+noBtn.addEventListener("mouseenter", () => {
+  const x = Math.random() * (window.innerWidth - 120);
+  const y = Math.random() * (window.innerHeight - 60);
+
+  noBtn.style.left = x + "px";
+  noBtn.style.top = y + "px";
+});
+
+function yes() {
+  confetti({
+    particleCount: 200,
+    spread: 100
+  });
+}
+</script>
+
+</body>
+</html>
